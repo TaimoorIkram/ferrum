@@ -1,8 +1,27 @@
-![Ferrum Banner](https://github.com/TaimoorIkram/ferrum/blob/main/.imgs/fe_banner.png?raw=true)
+![Ferrum Banner](.imgs/branding/banner.png)
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-4B5563?style=flat-square" alt="Platform Windows Linux" />
+</p>
 
 # The Ferrum Database Engine
 
 Ferrum (_latin for Iron, hence the symbol Fe_) engine is a very small project aimed to be a fairly good implementation of a database management system.
+
+## Table of Contents
+
+For faster navigation please use the following links.
+
+1. [Main Features](#main-features)
+2. [Starting the Engine](#starting-the-engine)
+3. [Your First Queries](#your-first-queries)
+4. [The `Issues` Section in Doc Comments](#the-issues-section-in-doc-comments)
+5. [Project Structure](#project-structure)
+6. [System Architecture](#system-architecture)
+7. [Diving Deeper](#diving-deeper)
+
+_Read till the end for a `¯\_(ツ)_/¯` moment._
 
 ## Main Features
 
@@ -16,29 +35,16 @@ A lot has happened since the early version of this README, here is a list of all
 - Disk persistence: data is saved on exit and restored on startup
 - Interactive CLI with logging (`.env` configurable)
 
-### Upcoming Features
-
-At the time of updating this README, the following issues were being tackled.
-
-- Transactions, `GROUP BY`, `RIGHT`/`FULL JOIN`
-- Cascading foreign key actions
-- Multi-threaded reads, server mode
-
-### Broader Horizons
-
-As a broad list of what I want it to be, the original list of features from older README is here for my reference.
-
-- A user friendly CLI interface with query processing.
-- Feature-rich CLI tool.
-- Quick data reads over large datasets with multi-threading.
-
 ## Starting the Engine
 
-In the terminal type `cargo r client` to build and start the engine in `client` mode. The `server` mode is currently not the main focus of the project. After you see the line `ferrum >` awaiting your input, you can type anything!
+> **IMPORTANT**: _For the setup to work, you must have `cargo` Rust toolkit installed in your system. See [here](https://rust-lang.org/learn/get-started/) for clear instructions on installing Rust._
 
-> **IMPORTANT**: _Make sure to copy `.env.example` as `.env` and fill out any missing values. The filled values are recommended specifications so you can directly use them. Follow instructions, if any, in the description of the env variable. Then run `cargo r client`._
+0. Make sure you have `cargo` installed and working. You can check this by typing `cargo --version` in your terminal. If it prints the version, you're good to go.
+1. Clone the repo and `cd` into it.
+2. Copy `.env.example` as `.env` and fill out any missing values. The filled values are recommended specifications so you can directly use them. Follow instructions, if any, in the description of the env variable.
+3. In the terminal type `cargo r client` to build and start the engine in `client` mode. The `server` mode is currently not the main focus of the project. After you see the line `ferrum >` awaiting your input, you can type anything!
 
-![Ferrum Client Interface](https://github.com/TaimoorIkram/ferrum/blob/main/.imgs/fe_cli_client.png?raw=true)
+![Ferrum Client Interface](.imgs/cli/client.png)
 
 What you type is checked to see if it is an engine command. Otherwise, it is treated as an SQL statement. Currently, the engine supports only MySQL dialect but this will be customizable later.
 
@@ -46,7 +52,10 @@ What you type is checked to see if it is an engine command. Otherwise, it is tre
 
 Get to know the engine better by running the following statements one by one or together in one go.
 
->**CAUTION**: _The engine supports writing multi-line SQL statements but **without line breaks**, so please use **Ctrl + Shift + V** to paste the text as a single line._
+The statements below are written in SQL and can be pasted directly into the engine. You can also write your own queries to test the engine. For now, the system supports only the MySQL dialiect. For more details on MySQL syntax, please refer to the [MySQL Documentation](https://dev.mysql.com/doc/).
+
+> **CAUTION**: _The engine supports writing multi-line SQL statements but **without line breaks**. On Ubuntu, you see the following prompt. Click on the **Paste as One Line** option._
+![Paste as One Line](.imgs/cli/paste_as_one_line.png)
 
 ```sql
 CREATE DATABASE cli_user_database;
@@ -73,10 +82,12 @@ INSERT INTO location VALUES
 (1, "3840347514515", "Wah Cantt"),
 (2, "3840347514517", "Sargodha");
 SELECT * FROM people;
-SELECT name, address FROM people LEFT JOIN location ON people.cnic = location.cnic;
-SELECT name, address FROM people INNER JOIN location ON people.cnic = location.cnic;
-SELECT name, address FROM people LEFT JOIN location ON people.cnic = location.cnic ORDER BY name ASC;
+SELECT name, address FROM people INNER JOIN location ON people.cnic = location.cnic ORDER BY name ASC;
 ```
+
+The end result of the above queries should look like this:
+
+![Ferrum Query Result](.imgs/cli/inner_join.png)
 
 ## The `Issues` Section in Doc Comments
 
@@ -87,6 +98,9 @@ The "Issues" section is written not to point out defects, but to indicate the fu
 ## Project Structure
 
 Structure is key and so currently, the project progresses in the following directory structure. Please note that only important files of this repo are highlighted.
+
+<details>
+<summary>Click me to see the file structure!</summary>
 
 ```
 ferrum
@@ -130,6 +144,15 @@ ferrum
         ├── database.rs
         └── table.rs
 ```
+</details>
+
+## System Architecture
+
+![System Architecture](.imgs/diagrams/overall_arch.png)
+
+Ferrum starts by loading its configuration and initializing logging, then launches the client REPL. The REPL records commands in the session and routes built-in commands—such as `help`, `history`, and `corrode`—directly. Other input is parsed as SQL using the MySQL dialect; the resulting AST goes to the SQL executor, which uses the session’s active database context to perform operations and calls built-in scalar or aggregate functions when needed.
+
+The data lives in an in-memory registry of databases, each containing tables with schemas, rows, and primary-key indexes. When the client starts, Ferrum restores that registry from a JSON file if one exists; when the session ends, it serializes the registry back to disk. Configuration and logging support the application across these steps. The server entry point exists, but server mode is not currently implemented.
 
 ## Diving Deeper
 
