@@ -20,6 +20,22 @@ I consider the development to be good enough when I check the following boxes. T
 3. The engine can be run as a server on some cloud instance.
 4. Basic file reading and writing to store the data and load it.
 
+### Upcoming Features
+
+As of the latest update on `main`, the following issues are being tracked.
+
+- Transactions, `GROUP BY`, `RIGHT`/`FULL JOIN`
+- Cascading foreign key actions
+- Multi-threaded reads, server mode
+
+### Broader Horizons
+
+As a broad list of what I want it to be, the original list of features from older README is here for my reference. The items in this list might be redundant.
+
+- A user friendly CLI interface with query processing.
+- Feature-rich CLI tool.
+- Quick data reads over large datasets with multi-threading.
+
 ## Future Plan
 
 After the base code is properly set and is running fine, I might try making it multi-threaded. This doesn't mean I'll keep all processes single-threaded; I may apply multi-threading in some places during the development of the intended features.
