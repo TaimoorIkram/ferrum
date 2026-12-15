@@ -65,7 +65,7 @@ pub fn run_client(config: &EngineConfig) {
     let registry = Arc::new(RwLock::new(_reg));
     let session = Arc::new(RwLock::new(Session::client(&registry)));
 
-    start_repl(session);
+    start_repl(session, config);
 
     log_info(&format!(
         "Saving registry to '{}'.",
@@ -91,7 +91,7 @@ pub fn show_help() {
     }
 }
 
-fn start_repl(client_session: Arc<RwLock<Session>>) {
+fn start_repl(client_session: Arc<RwLock<Session>>, config: &EngineConfig) {
     log_info(&format!(
         "Use '{}' to quit and '{}' to know all commands available.",
         "corrode", "help",
@@ -146,27 +146,53 @@ fn start_repl(client_session: Arc<RwLock<Session>>) {
                 let dialect = Box::new(MySqlDialect {});
                 let parser = SqlParser::new(dialect);
 
-                match parser.parse_single_sql(sql) {
-                    Ok(statement) => {
-                        log_info("The statement was parsed successfully!");
+                if config.multi_line_sql {
+                    match parser.parse_sql(sql) {
+                        Ok(statements) => {
+                            for statement in statements {
+                                log_info("The statement was parsed successfully!");
 
-                        let executor = SqlExecutor::new(statement, &client_session);
-                        match executor.execute() {
-                            Ok(result) => {
-                                log_info(&format!(
-                                    "{} row(s) processed!",
-                                    result.n_rows_processed.unwrap_or(0)
-                                ));
+                                let executor = SqlExecutor::new(statement, &client_session);
+                                match executor.execute() {
+                                    Ok(result) => {
+                                        log_info(&format!(
+                                            "{} row(s) processed!",
+                                            result.n_rows_processed.unwrap_or(0)
+                                        ));
 
-                                query_result = Some(result);
+                                        query_result = Some(result);
+                                    }
+                                    Err(error) => println!("Execution Error: {}", error),
+                                }
                             }
-                            Err(error) => println!("Execution Error: {}", error),
                         }
-                    }
-                    Err(error) => {
-                        println!("Parsing Error: {}", error);
-                    }
-                };
+                        Err(error) => {
+                            println!("Parsing Error: {}", error);
+                        }
+                    };
+                } else {
+                    match parser.parse_single_sql(sql) {
+                        Ok(statement) => {
+                            log_info("The statement was parsed successfully!");
+
+                            let executor = SqlExecutor::new(statement, &client_session);
+                            match executor.execute() {
+                                Ok(result) => {
+                                    log_info(&format!(
+                                        "{} row(s) processed!",
+                                        result.n_rows_processed.unwrap_or(0)
+                                    ));
+
+                                    query_result = Some(result);
+                                }
+                                Err(error) => println!("Execution Error: {}", error),
+                            }
+                        }
+                        Err(error) => {
+                            println!("Parsing Error: {}", error);
+                        }
+                    };
+                }
             }
         }
 
