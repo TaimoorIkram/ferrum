@@ -1,0 +1,112 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram name="Ferrum Architecture" id="ferrum-overall-architecture">
+    <mxGraphModel dx="1562" dy="882" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17324d;spacingLeft=0;" value="Ferrum Engine | Overall Architecture" vertex="1">
+          <mxGeometry height="45" width="900" x="40" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#526579;" value="A lightweight Rust SQL engine: interactive client, in-memory relational data, and registry save / restore." vertex="1">
+          <mxGeometry height="30" width="1100" x="40" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="cliGroup" parent="1" style="swimlane;html=1;rounded=1;startSize=34;fillColor=#f2f7fc;swimlaneFillColor=#ffffff;strokeColor=#8daecb;fontColor=#244d70;fontStyle=1;fontSize=14;arcSize=12;collapsible=0;" value="CLIENT INTERFACE" vertex="1">
+          <mxGeometry height="330" width="500" x="175" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="cliEntry" parent="cliGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#17324d;fontSize=15;spacing=8;" value="CLI startup&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;main + clap mode selection&lt;br&gt;client supported; server unavailable&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="205" x="20" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="clientRepl" parent="cliGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#274e13;fontSize=15;spacing=8;" value="Client REPL&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;dispatch commands and display results&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="205" x="270" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="internalCommands" parent="cliGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f0df;strokeColor=#82b366;fontColor=#274e13;fontSize=14;spacing=8;" value="Built-in commands&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;help, history, replay, corrode&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="205" x="270" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="queryGroup" parent="1" style="swimlane;html=1;rounded=1;startSize=34;fillColor=#fff8e8;swimlaneFillColor=#ffffff;strokeColor=#d6b656;fontColor=#806000;fontStyle=1;fontSize=14;arcSize=12;collapsible=0;" value="SQL QUERY PROCESSING" vertex="1">
+          <mxGeometry height="330" width="470" x="710" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlParser" parent="queryGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#6b4f00;fontSize=15;spacing=8;" value="SQL parser&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;MySQL dialect&lt;br&gt;SQL text to AST&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="190" x="20" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlExecutor" parent="queryGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#704d00;fontSize=15;spacing=8;" value="SQL executor&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;interprets statements and coordinates operations&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="195" x="250" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="builtins" parent="queryGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#6b4f00;fontSize=14;spacing=8;" value="Built-in functions&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;scalars and aggregators&lt;br&gt;ADD, COUNT, MIN, MAX&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="195" x="250" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="dataGroup" parent="1" style="swimlane;html=1;rounded=1;startSize=34;fillColor=#f5f0fa;swimlaneFillColor=#ffffff;strokeColor=#9673a6;fontColor=#5b3b6b;fontStyle=1;fontSize=14;arcSize=12;collapsible=0;" value="SESSION &amp; DATA" vertex="1">
+          <mxGeometry height="410" width="330" x="1220" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="session" parent="dataGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#432d50;fontSize=15;spacing=8;" value="Session&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;command history&lt;br&gt;active database context&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="280" x="25" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="databaseState" parent="dataGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#432d50;fontSize=15;spacing=8;" value="Database registry&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;multiple databases&lt;br&gt;tables: schema, rows, primary-key index&lt;/font&gt;" vertex="1">
+          <mxGeometry height="115" width="280" x="25" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="userInput" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8fc;strokeColor=#6c8ebf;fontColor=#17324d;fontSize=15;" value="User&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;commands / SQL&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="115" x="30" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="supportGroup" parent="1" style="swimlane;html=1;rounded=1;startSize=34;fillColor=#f3f6f8;swimlaneFillColor=#ffffff;strokeColor=#9aaab5;fontColor=#526579;fontStyle=1;fontSize=14;arcSize=12;collapsible=0;" value="CROSS-CUTTING SUPPORT" vertex="1">
+          <mxGeometry height="180" width="500" x="175" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="configLogging" parent="supportGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0f4;strokeColor=#9aaab5;fontColor=#334854;fontSize=15;spacing=8;" value="Configuration &amp; logging&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;.env settings, debug mode, log file&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="440" x="30" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="durabilityGroup" parent="1" style="swimlane;html=1;rounded=1;startSize=34;fillColor=#edf7f5;swimlaneFillColor=#ffffff;strokeColor=#6caa9c;fontColor=#27675a;fontStyle=1;fontSize=14;arcSize=12;collapsible=0;" value="DISK PERSISTENCE" vertex="1">
+          <mxGeometry height="180" width="840" x="710" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="serialization" parent="durabilityGroup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#274e13;fontSize=15;spacing=8;" value="Serialization&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;JSON encode / decode registry&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="290" x="45" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="registryFile" parent="durabilityGroup" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#274e13;fontSize=15;spacing=8;" value="Registry file&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;JSON on disk&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="290" x="500" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="eUserCli" edge="1" parent="1" source="userInput" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#54738b;fontColor=#334854;fontSize=12;" target="cliEntry" value="starts client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eCliRepl" edge="1" parent="1" source="cliEntry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#54738b;fontColor=#334854;fontSize=12;" target="clientRepl" value="launches REPL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eReplInternal" edge="1" parent="1" source="clientRepl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#54738b;fontColor=#334854;fontSize=12;" target="internalCommands" value="engine commands">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eReplParser" edge="1" parent="1" source="clientRepl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#54738b;fontColor=#334854;fontSize=12;" target="sqlParser" value="SQL text">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eParserExecutor" edge="1" parent="1" source="sqlParser" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#54738b;fontColor=#334854;fontSize=12;" target="sqlExecutor" value="AST">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eExecutorData" edge="1" parent="1" source="sqlExecutor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#54738b;fontColor=#334854;fontSize=12;" target="databaseState" value="query operations">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eExecutorFunctions" edge="1" parent="1" source="sqlExecutor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#54738b;fontColor=#334854;fontSize=12;" target="builtins" value="evaluate functions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eReplSession" edge="1" parent="1" source="clientRepl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#54738b;fontColor=#334854;fontSize=12;" target="session" value="records history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eSessionExecutor" edge="1" parent="1" source="session" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#806b91;fontColor=#5b3b6b;fontSize=12;" target="sqlExecutor" value="query context">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eSessionDb" edge="1" parent="1" source="session" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=block;startFill=1;endArrow=block;endFill=1;strokeColor=#806b91;fontColor=#5b3b6b;fontSize=12;" target="databaseState" value="active database / registry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eDataSerialization" edge="1" parent="1" source="databaseState" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=block;startFill=1;endArrow=block;endFill=1;strokeColor=#458678;fontColor=#27675a;fontSize=12;" target="serialization" value="save / restore state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eSerializationFile" edge="1" parent="1" source="serialization" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=block;startFill=1;endArrow=block;endFill=1;strokeColor=#458678;fontColor=#27675a;fontSize=12;" target="registryFile" value="load / save JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eSupportCli" edge="1" parent="1" source="configLogging" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=block;endFill=1;strokeColor=#9aaab5;" target="cliEntry" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eSupportExecutor" edge="1" parent="1" source="configLogging" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=block;endFill=1;strokeColor=#9aaab5;" target="sqlExecutor" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#64798a;" value="Current scope: interactive client mode. The server entry point exists but is not implemented." vertex="1">
+          <mxGeometry height="25" width="1000" x="40" y="835" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
